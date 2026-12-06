@@ -1,25 +1,27 @@
-# Kacha Hisab – Streamlit Web Edition
+# Kacha Hisab — Streamlit Cloud deployment
 
-## Deploy to Streamlit Community Cloud
-1. Create a new GitHub repository.
-2. Upload all files and folders from this ZIP to the repository root.
-3. In Streamlit Community Cloud choose **New app**, select the repository, branch, and `app.py`.
-4. Deploy.
+## IMPORTANT: choose the correct main file
+In Streamlit Community Cloud → App → Settings → General:
+- Main file path: `kacha_hisab.py`
+- Python version: `3.12` (if the setting is shown)
 
-## Database persistence (important)
-- The included `kacha_hisab.db` is the existing SQLite database supplied with the desktop software. It is included to preserve the starting records.
-- SQLite files on Streamlit Community Cloud are not a reliable permanent production database. Use a managed PostgreSQL database for live business data.
-- Create a PostgreSQL database, then in Streamlit Cloud open **App settings → Secrets** and add:
+Both `kacha_hisab.py` and `app.py` are self-contained Streamlit entry files. Neither imports Tkinter.
+
+## Deploy/update
+1. Extract this ZIP on your computer.
+2. Upload/replace ALL files and folders in the GitHub repository root (not inside an extra nested folder).
+3. Ensure `kacha_hisab.py`, `app.py`, `requirements.txt`, `runtime.txt`, and `.streamlit/config.toml` are visible at the repository root.
+4. In Streamlit Cloud, set Main file path to `kacha_hisab.py`.
+5. Save settings, then Reboot the app. If it still shows a blank page, open Manage app → Logs and share the first red traceback.
+
+## Database
+The supplied `kacha_hisab.db` is included with the source database records. For permanent multi-user production use, configure a managed PostgreSQL database using Streamlit Cloud → App settings → Secrets:
 
 ```toml
 DATABASE_URL = "postgresql+psycopg://USERNAME:PASSWORD@HOST:5432/DATABASE"
 ```
 
-- Redeploy. The app will create its tables in PostgreSQL.
-- To import the old SQLite data into PostgreSQL, open **Utilities → Restore / Import Existing SQLite Database**, upload the original `kacha_hisab.db`, and choose import. Verify party, invoice, and balance totals before normal use.
-- Do not commit database passwords or production backups to GitHub.
+Then use Utilities → Restore / Import Existing SQLite Database to import the included `kacha_hisab.db`. Verify the party, invoice, and balance totals before entering live transactions. Never put database passwords in GitHub.
 
-## Important notes
-- The old Tkinter desktop entry point is intentionally not used. Streamlit renders the web interface and does not import `tkinter`.
-- This package includes the core modules: Dashboard, Party Master, Sale/Purchase Invoice, Return Note, Payments & Receipts, Party Ledger, Invoice Reports, and Utilities.
-- The included initial SQLite file is a copy of the database provided with the uploaded RAR archive.
+## Included web modules
+Dashboard, Party Master, Sale/Purchase Invoice, Return Note, Payments & Receipts, Party Ledger, Invoice Reports, CSV/Excel exports, and SQLite backup/import.
